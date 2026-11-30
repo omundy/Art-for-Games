@@ -7,6 +7,14 @@ using UnityEngine;
 public class Collectable : MonoBehaviour
 {
     public string itemName;
+
+    void Awake()
+    {
+        if (Collected_Items.list != null && Collected_Items.list.Contains(itemName))
+        {
+            gameObject.SetActive(false);
+        }
+    }
 }
 
 /// <summary>

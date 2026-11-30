@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// Attach to portal (with collider marked as trigger!) that only works if item collected
 /// </summary>
-public class CollectedItem_Portal : MonoBehaviour
+public class Collect_Item_Portal : MonoBehaviour
 {
     [Tooltip("Scene to go to (must be in File > Build Profiles > Scene List)")]
     public string goToScene;

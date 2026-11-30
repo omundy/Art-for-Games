@@ -39,6 +39,10 @@ public class Crossword : MonoBehaviour
         "Your own text isn't moved or recolored, only filled in")]
     public TextMeshProUGUI downText;
 
+    [Tooltip("Hidden clue words are covered with random characters from this list " +
+        "(don't use < or >, they would break the text)")]
+    public string hiddenChars = "!@#$%^&*()";
+
     // every cell in the grid
     List<Crossword_Cell> cells = new List<Crossword_Cell>();
 
@@ -315,14 +319,20 @@ public class Crossword : MonoBehaviour
             EndWord(word, acrossWords);
         }
 
-        for (int c = 0; c < columnCount; c++)
+        // go row by row (like the numbers do) so the down clues are in number order.
+        // a down word starts at a letter with no letter above it, then runs down until a gap
+        for (int r = 0; r < rowCount; r++)
         {
-            for (int r = 0; r < rowCount; r++)
+            for (int c = 0; c < columnCount; c++)
             {
-                if (HasLetter(r, c)) word.Add(cellRows[r][c]);
-                else EndWord(word, downWords);
+                if (!HasLetter(r, c) || HasLetter(r - 1, c)) continue;
+
+                for (int down = r; HasLetter(down, c); down++)
+                {
+                    word.Add(cellRows[down][c]);
+                }
+                EndWord(word, downWords);
             }
-            EndWord(word, downWords);
         }
 
         // Tab goes through every across word, then every down word
@@ -867,10 +877,31 @@ public class Crossword : MonoBehaviour
             string hiddenWords = match.Groups[2].Value;
             if (revealedKeys.Contains(key) || solved.Contains(key) || IsItemCollected(key)) return hiddenWords;
 
-            // swap the letters for x's (so they can't be read) the same color as the bar on top
-            string covered = Regex.Replace(hiddenWords, @"\S", "x");
+            // swap the letters for random characters (so they can't be read) the same color as the bar on top
+            // seeded by the hidden words, so they're covered by the same characters every time
+            System.Random random = new System.Random(StableHash(key + ":" + hiddenWords));
+            string covered = Regex.Replace(hiddenWords, @"\S", letter => RandomHiddenChar(random));
             return "<mark=#" + barHex + "><color=#" + barHex + ">" + covered + "</color></mark>";
         });
+    }
+
+    // one random character from hiddenChars, or x if it's empty
+    string RandomHiddenChar(System.Random random)
+    {
+        if (string.IsNullOrEmpty(hiddenChars)) return "x";
+        return hiddenChars[random.Next(hiddenChars.Length)].ToString();
+    }
+
+    // turn text into a number that's always the same for the same text
+    // (string.GetHashCode() can change between runs, so we make our own)
+    static int StableHash(string text)
+    {
+        int hash = 17;
+        foreach (char c in text)
+        {
+            hash = unchecked(hash * 31 + c);
+        }
+        return hash;
     }
 
     // the letters of a word, like "MASK"

@@ -32,6 +32,8 @@ public class Time_Progress_Manager : MonoBehaviour
     public string startButton = "Go";
     public string gameOverMessage = "Game Over";
     public string gameOverButton = "Play Again";
+    public string winMessage = "You Win!";
+    public string winButton = "Play Again";
 
     void Start()
     {
@@ -87,6 +89,11 @@ public class Time_Progress_Manager : MonoBehaviour
     {
         // timeScale isn't reset when a scene loads, so unfreeze before leaving this one
         Time.timeScale = 1;
+    }
+
+    public void WinScreen()
+    {
+        ShowPopup(winMessage, winButton, PlayAgain);
     }
 
     void GameOver()

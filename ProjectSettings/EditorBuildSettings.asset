@@ -26,5 +26,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Examples/Enemy_Wander/Enemy_Wander.unity
     guid: 504f140720864c029013103310209438
+  - enabled: 1
+    path: Assets/Examples/GameManager/Test_Scene_Credits.unity
+    guid: 5d66f7ab897a74b5ba508c41d08441d2
+  - enabled: 1
+    path: Assets/Examples/GameManager/Test_Scene_Dungeon.unity
+    guid: 076f48e042dae42a0b3654efa3cec63b
+  - enabled: 1
+    path: Assets/Examples/GameManager/Test_Scene_Enemies.unity
+    guid: cb817f7de47b04aba91c38733fecb8db
+  - enabled: 1
+    path: Assets/Examples/GameManager/Test_Scene_Intro.unity
+    guid: d43860ced5f2e4474932125ab56c5772
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 1bf26cc7795f14fbd8e1c22cdeb860b4, type: 3}

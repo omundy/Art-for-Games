@@ -59,7 +59,13 @@ public class SceneList : MonoBehaviour, ISerializationCallbackReceiver
     void CheckEventSystem()
     {
         bool otherFound = false;
-        foreach (EventSystem other in FindObjectsByType<EventSystem>(FindObjectsInactive.Exclude))
+        // Unity 6.6 changed this method, so pick the version that matches the editor
+#if UNITY_6000_6_OR_NEWER
+        EventSystem[] all = FindObjectsByType<EventSystem>();
+#else
+        EventSystem[] all = FindObjectsByType<EventSystem>(FindObjectsSortMode.None);
+#endif
+        foreach (EventSystem other in all)
         {
             if (other != eventSystem) otherFound = true;
         }
